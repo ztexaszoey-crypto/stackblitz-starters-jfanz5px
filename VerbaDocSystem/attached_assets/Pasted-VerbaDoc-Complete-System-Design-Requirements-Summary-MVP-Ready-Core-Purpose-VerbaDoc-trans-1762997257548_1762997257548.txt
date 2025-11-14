@@ -1,0 +1,271 @@
+VerbaDoc — Complete System Design & Requirements Summary (MVP Ready)
+🎯 Core Purpose
+
+VerbaDoc transforms any document (PDF or structured content) into a personalized, interactive learning system for students from middle school through college.
+It combines Khan Academy–level academics, Duolingo-style gamification, Blooket-style engagement, and a Discord-inspired social learning chat, all in one app.
+
+📚 Curriculum Framework
+Core Curriculum
+
+VerbaDoc follows a structured, mastery-based curriculum aligned with typical U.S. academic standards.
+
+Subjects (MVP Focus):
+
+Mathematics: Algebra 1 → Geometry → Algebra 2 → Precalculus
+
+Future additions: Science, English, History, Life Skills, Computing, Test Prep
+
+Structure Hierarchy:
+Grade → Subject → Unit → Lesson → Skill → Activity
+
+Each Activity supports automated grading, XP tracking, and mastery progression.
+
+🧮 Math Curriculum (Grades 8–12)
+Algebra 1
+
+Foundations → Solving Equations → Inequalities → Graphing → Systems → Exponents → Quadratics → Data → Real-world Applications
+
+Geometry
+
+Basics → Congruence → Right Triangles → Circles → Area/Volume → Coordinate Geometry → Transformations
+
+Algebra 2
+
+Equations → Functions → Polynomials → Rational Expressions → Radicals → Quadratics → Systems → Probability
+
+Precalculus
+
+Functions → Trigonometry → Conics → Sequences/Series → Limits & Intro Calculus
+
+Each Lesson includes:
+
+2–3 Skills (specific learning objectives)
+
+2–3 Activities (e.g., Multiple Choice, True/False, Flashcards, Matching)
+
+XP value, difficulty, and mastery threshold
+
+🧩 Gamification & Motivation System
+XP & Progression
+
++5 XP for correct quiz answers
+
++10 XP for streak completions
+
++20 XP for perfect score on lesson quiz
+
+Level-up milestones every 100 XP
+
+XP bar and progress tracking per unit and subject
+
+Streaks & Rewards
+
+Daily login streak tracking
+
+Bonus XP for 7-day and 30-day streaks
+
+Customizable avatars/unlocks with earned coins
+
+Mastery Unlock System
+
+80%+ required to unlock next skill
+
+85%+ required to unlock next unit
+
+90%+ required for grade advancement
+
+🧠 Personalized Mastery Tracking
+
+Each user has:
+
+Confidence levels for each Skill
+
+Retake system for incorrect questions
+
+Adaptive difficulty: weaker skills reappear more frequently
+
+“Mastered,” “In Progress,” and “Needs Practice” tags
+
+Real-time XP and progress dashboards
+
+🔐 Authentication & Roles
+
+Firebase Authentication:
+
+Google Sign-In
+
+Email/Password
+
+Guest (read-only mode)
+
+User Roles:
+
+Student
+
+Teacher
+
+Parent
+
+Each user profile includes:
+
+Avatar
+
+Current Grade
+
+Subjects Enrolled
+
+XP, Streaks, Achievements
+
+Chat Role (Moderator, Member, Guest)
+
+💬 VerbaChat — Discord-Style Community Integration
+Purpose
+
+Encourage collaboration, support, and community interaction across lessons, units, and grades.
+
+Chat Structure
+
+Tables:
+
+ChatRooms: Each tied to a specific Unit or Lesson
+
+Columns: RoomID, RoomName, AssociatedLessonID, PinnedMessage
+
+Messages: Stores all user messages
+
+Columns: MessageID, RoomID, UserID, Timestamp, Content, ParentMessageID, Likes
+
+Users: Existing table extended with Role, Avatar, XPPoints, ChatBadge
+
+Roles & Permissions:
+
+Role	Can Read	Can Post	Can Delete	Can Pin
+Student	✅	✅	❌	❌
+Teacher	✅	✅	✅	✅
+Parent	✅	Optional	❌	❌
+Chat Features
+
+Threaded replies using ParentMessageID
+
+Inline reactions (Likes)
+
+Image or file attachments
+
+Auto XP for participation:
+
++5 XP for posts
+
++10 XP for teacher-marked “helpful” responses
+
+ChatBadge for top contributors
+
+Pinned System Message Example:
+
+“Welcome to this discussion room!
+
+Ask for help on specific lessons
+
+Don’t spoil answers—give hints
+
+Respect others
+
+Helpful posts earn XP!”
+
+🧱 Glide Database Architecture
+Core Tables
+
+Users
+
+ID, Name, Email, Role, Avatar, XP, Level, Streaks, Grade
+
+Subjects
+
+SubjectID, SubjectName, Description
+
+Units
+
+UnitID, SubjectID, Title, Description, Order
+
+Lessons
+
+LessonID, UnitID, Title, Description, Order
+
+Skills
+
+SkillID, LessonID, Name, Objective, Difficulty
+
+Activities
+
+ActivityID, SkillID, Type (MCQ, Flashcard, etc.), Question, CorrectAnswer, XPValue
+
+Progress
+
+UserID, SkillID, Accuracy, Attempts, LastCompleted
+
+Achievements
+
+BadgeName, Criteria, XPReward
+
+ChatRooms
+
+RoomID, RoomName, AssociatedLessonID, PinnedMessage
+
+Messages
+
+MessageID, RoomID, UserID, Content, Timestamp, Likes
+
+🎮 UI / Navigation
+
+Minimum Four Tabs:
+
+Home: Overview, XP bar, streak, announcements
+
+Learn: Skill map navigation (color-coded: Gold = Completed, Blue = Unlocked, Gray = Locked)
+
+Games: Practice challenges and speed quizzes
+
+Profile: Avatar, XP, badges, level-up animations
+
+Additional:
+
+Chat Tab: Interactive discussion hub
+
+Dark Mode + WCAG AA accessibility
+
+🌍 Impact & Differentiation
+
+VerbaDoc is the only no-code learning platform that:
+
+Converts real academic content into interactive lessons
+
+Combines a full academic curriculum with social learning and gamification
+
+Tracks mastery progress and motivates sustained engagement
+
+Works fully within no-code limits (Glide + Firebase integration)
+
+Inspired by:
+
+Khan Academy: Academic depth and structure
+
+Duolingo: Mastery-based gamified learning
+
+Blooket/Gimkit: Game-like repetition for recall
+
+Discord: Community-driven chat for learning collaboration
+
+🚀 Technical Summary
+
+Frontend: Glide (Pro plan or Community plan MVP)
+Backend: Glide Tables + optional Google Sheets sync
+Auth & Hosting: Firebase Authentication, Glide hosting
+Data Sync: Real-time via Glide’s computed columns
+Error Prevention:
+
+Auto-validation for missing IDs
+
+Max message length checks
+
+Auto-timestamp and default values
+
+Safe role-based visibility
